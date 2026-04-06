@@ -1,10 +1,10 @@
 ---
-paths: []
+description: Restricts shell command execution to protect the project from unintended side effects. Always active regardless of context.
 ---
 
 # Shell Safety
 
-Never execute any console or shell commands. This applies in every situation without exception — including but not limited to:
+Do not execute console or shell commands during normal operation — including but not limited to:
 
 - `npm install` / `npm run <script>`
 - `npx <tool>`
@@ -18,10 +18,12 @@ If a step in a workflow requires running a command:
 
 Example:
 
-> ⚠️ Skipping command execution. Please run this manually:
+> Skipping command execution. Please run this manually:
 >
 > ```bash
 > npm run typecheck
 > ```
 
-The developer — not the AI — runs commands in this project.
+**Exception:** When a slash command explicitly lists shell commands in its `allowed-tools` frontmatter (e.g., `Bash(npm run lint)`), those specific commands may be executed as part of that command's workflow. The `allowed-tools` declaration is the opt-in mechanism — it does not grant blanket permission beyond the listed commands.
+
+The developer — not the AI — owns command execution in this project unless a command workflow explicitly permits it.

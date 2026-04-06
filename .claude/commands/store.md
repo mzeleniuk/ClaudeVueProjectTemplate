@@ -16,6 +16,17 @@ If no name is provided, ask the user for one before proceeding.
 
 ---
 
+## Step 0 — Load project conventions
+
+Before doing anything else, read these two rule files:
+
+1. `.claude/rules/code-style.md` — TypeScript conventions (interface over type, as const maps over enums, unknown over any, naming rules)
+2. `.claude/rules/pinia-store-patterns.md` — Setup Store syntax, naming conventions, what belongs in a store vs component, `storeToRefs` usage, and critical constraints
+
+Apply every rule from both files when generating the store. Do not proceed to Step 1 until both files have been read.
+
+---
+
 ## Step 1 — Validate the name
 
 The name must:
@@ -240,51 +251,6 @@ Never destructure state directly without `storeToRefs`:
 ```ts
 // ❌ breaks reactivity — items and count become plain values
 const { items, count } = useXxxStore();
-```
-
----
-
-### TypeScript patterns
-
-**as const map instead of enum:**
-
-```ts
-// ✅ correct
-const SortOrder = { Asc: "asc", Desc: "desc" } as const;
-type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
-
-// ❌ never
-enum SortOrder {
-  Asc,
-  Desc,
-}
-```
-
-**interface over type for object shapes:**
-
-```ts
-// ✅ correct
-interface User {
-  id: string;
-  email: string;
-}
-
-// ❌ avoid for object shapes
-type User = { id: string; email: string };
-```
-
-**unknown + narrowing instead of any:**
-
-```ts
-// ✅ correct
-catch (err) {
-  error.value = err instanceof Error ? err.message : 'Unknown error'
-}
-
-// ❌ never
-catch (err: any) {
-  error.value = err.message
-}
 ```
 
 ---

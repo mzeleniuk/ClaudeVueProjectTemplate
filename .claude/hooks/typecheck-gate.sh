@@ -4,6 +4,8 @@
 # and SFC-scoped types that tsc alone cannot resolve.
 set -uo pipefail
 
+command -v jq &>/dev/null || exit 0
+
 PAYLOAD=$(cat)
 
 # Guard against infinite loops: when a Stop hook has already fired this turn and

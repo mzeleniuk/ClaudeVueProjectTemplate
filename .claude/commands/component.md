@@ -15,6 +15,17 @@ If no name is provided, ask the user for one before proceeding.
 
 ---
 
+## Step 0 — Load project conventions
+
+Before doing anything else, read these two rule files:
+
+1. `.claude/rules/code-style.md` — TypeScript conventions (interface over type, as const maps over enums, unknown over any, naming rules)
+2. `.claude/rules/vue-component-patterns.md` — block order, props/emits/model syntax, template rules, and component-type store-access constraints
+
+Apply every rule from both files when generating the component. Do not proceed to Step 1 until both files have been read.
+
+---
+
 ## Step 1 — Determine the component type
 
 Derive the type and target path from the component name:
@@ -212,22 +223,6 @@ const emit = defineEmits<{ "update:modelValue": [value: string] }>();
     <slot name="footer" />
   </div>
 </template>
-```
-
----
-
-### TypeScript: as const map instead of enum
-
-```ts
-// ✅ correct
-const Variant = { Primary: "primary", Ghost: "ghost" } as const;
-type Variant = (typeof Variant)[keyof typeof Variant];
-
-// ❌ never
-enum Variant {
-  Primary,
-  Ghost,
-}
 ```
 
 ---

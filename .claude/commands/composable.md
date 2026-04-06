@@ -16,6 +16,16 @@ If no name is provided, ask the user for one before proceeding.
 
 ---
 
+## Step 0 — Load project conventions
+
+Before doing anything else, read this rule file:
+
+1. `.claude/rules/code-style.md` — TypeScript conventions (interface over type, as const maps over enums, unknown over any, naming rules, composable return patterns)
+
+Apply every rule from that file when generating the composable. Do not proceed to Step 1 until it has been read.
+
+---
+
 ## Step 1 — Validate the name
 
 The name must start with `use`. If it does not, stop and tell the user:
@@ -215,54 +225,6 @@ Rules:
 
 - Wrap VueUse primitives when you need domain-specific naming, derived state, or typed defaults
 - Do not re-implement what VueUse already provides — wrap it instead
-
----
-
-### TypeScript patterns
-
-**as const map instead of enum:**
-
-```ts
-// ✅ correct
-const Status = { Idle: "idle", Loading: "loading", Error: "error" } as const;
-type Status = (typeof Status)[keyof typeof Status];
-
-// ❌ never
-enum Status {
-  Idle,
-  Loading,
-  Error,
-}
-```
-
-**interface over type for object shapes:**
-
-```ts
-// ✅ correct
-interface User {
-  id: string;
-  name: string;
-}
-
-// ❌ avoid for object shapes
-type User = { id: string; name: string };
-```
-
-**unknown + narrowing instead of any:**
-
-```ts
-// ✅ correct
-function handleError(error: unknown): void {
-  if (error instanceof Error) {
-    console.error(error.message);
-  }
-}
-
-// ❌ never
-function handleError(error: any): void {
-  console.error(error.message);
-}
-```
 
 ---
 

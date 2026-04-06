@@ -3,10 +3,11 @@
 # Exits 0 always so Claude is never blocked; the goal is silent auto-remediation.
 set -uo pipefail
 
+command -v jq &>/dev/null || exit 0
+
 FILE=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
 
-# Skip anything that isn't a Vue SFC or a TypeScript source file.
-if [[ -z "$FILE" ]] || [[ ! "$FILE" =~ \.(vue|ts)$ ]]; then
+if [[ -z "$FILE" ]] || [[ ! "$FILE" =~ \.(vue|tsx?|mts|cts)$ ]]; then
   exit 0
 fi
 

@@ -38,6 +38,9 @@ src/
 
 ## Conventions
 
+> Detailed patterns with code examples live in `.claude/rules/`. The summary below
+> is the quick reference that applies on every turn.
+
 ### Components
 
 - All component files use **PascalCase**: `UserCard.vue`, `BaseButton.vue`
@@ -50,11 +53,7 @@ src/
 ### TypeScript
 
 - Prefer `interface` over `type` for object shapes
-- Never use `enum` — use `as const` maps instead:
-  ```ts
-  const Direction = { Up: "up", Down: "down" } as const;
-  type Direction = (typeof Direction)[keyof typeof Direction];
-  ```
+- Never use `enum` — use `as const` maps instead
 - No `any` — use `unknown` and narrow explicitly
 - Strict mode is on: unused variables and implicit returns are errors
 
@@ -63,6 +62,7 @@ src/
 - All Pinia stores use the **Setup Store** syntax (not Options Store)
 - Store files are named `useXxxStore.ts` and live in `src/stores/`
 - Keep server-fetched data in stores; keep local UI state in components
+- Always destructure store state with `storeToRefs` — plain destructuring breaks reactivity
 
 ### Composables
 

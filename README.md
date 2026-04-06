@@ -6,7 +6,7 @@ The `.claude` folder is the control center for how Claude behaves in your projec
 
 This repository is a practical guide to the full anatomy of that setup and how to configure it properly.
 
-![Anatomy of the .claude folder](resources/Anatomy%20of%20the%20.claude_%20folder.jpg)
+![Anatomy of the .claude folder](resources/Anatomy%20of%20the%20Claude%20folder.jpg)
 
 ## What This Guide Covers
 

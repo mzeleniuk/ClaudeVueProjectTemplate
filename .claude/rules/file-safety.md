@@ -1,5 +1,5 @@
 ---
-paths: []
+description: Prevents the AI from deleting any files. Always active regardless of context.
 ---
 
 # File Safety
